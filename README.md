@@ -2,7 +2,45 @@
 
 TaskForge is a simple, production-ready personal Task Management web application. It features a React (Vite) frontend and a Python (Flask + SQLite) backend with JWT authentication.
 
+## Features
+
+- **Secure Authentication**: JWT-based login and registration.
+- **Task Management**: Full CRUD operations for tasks (Create, Read, Update, Delete).
+- **Dashboard Tracking**: View task statistics and filter tasks by status and priority.
+- **Responsive UI**: Modern, clean design built with vanilla CSS.
+- **RESTful API**: Robust Flask backend with strict data validation using SQLAlchemy.
+
 ## Technical Architecture
+
+TaskForge uses a **clean monorepo architecture** with strict separation between frontend and backend.
+
+```mermaid
+graph TD
+    subgraph "Frontend (React)"
+        A[User Browser] --> B[React App (Vite)]
+        B --> C[Components: Login, Register, Dashboard, TaskList]
+        B --> D[AuthContext + Axios]
+    end
+
+    subgraph "Backend (Flask)"
+        E[Flask API Server] 
+        E --> F[Auth Blueprint]
+        E --> G[Tasks Blueprint]
+        E --> H[SQLAlchemy Models]
+    end
+
+    subgraph "Database"
+        I[(SQLite)]
+    end
+
+    D -->|HTTP + JWT| E
+    H --> I
+
+    style A fill:#e3f2fd
+    style B fill:#bbdefb
+    style E fill:#e8f5e9
+    style I fill:#f3e5f5
+```
 
 ### Backend Stack
 - **Python / Flask**: Chosen for simplicity and clean, predictable execution. Organized using Flask Blueprints for strict module boundaries (auth vs tasks).
@@ -14,25 +52,6 @@ TaskForge is a simple, production-ready personal Task Management web application
 - **Hooks & Context**: Uses standard functional components and Context API (`AuthContext`) exclusively. Redux was intentionally excluded to prioritize simplicity.
 - **Axios**: Configured with interceptors to handle 401 Unauthorized errors (automatically logging out invalid sessions).
 - **Strictly Minimal Styling**: Only pure CSS (`index.css`) was utilized. Frameworks like Tailwind or Bootstrap were omitted to align closely with the challenge's UI constraints.
-
-## Assessment Evaluation Criteria
-
-TaskForge hits all major evaluation alignment points requested:
-
-1. **Clear Boundaries**: The separation of the React frontend from the Flask REST API ensures a clean interface structure. Inside Flask, Blueprints decouple concerns. Inside React, responsibilities are split between `AuthContext`, layouts, and dumb UI components.
-2. **Interface Safety & Validation**: The backend restricts `enums` such as `priority` (`[low, medium, high]`) and `status` (`[todo, in-progress, done]`). Submitting invalid data throws clear JSON `400` errors preventing invalid states.
-3. **Change Resilience**: The codebase relies on standard practices with no magic strings or excessive metaprogramming. Models implement `to_dict()` ensuring the JSON schema remains strictly decoupled from SQL attributes.
-4. **Observability**: Clear and actionable HTTP status codes and API responses form the backbone of tracing issues on the client side.
-
-## Trade-offs & Future Scalability
-
-- **Database**: SQLite is phenomenal for portable execution and embedded scenarios but lacks high concurrency write throughput. Upgrading to **PostgreSQL** in the `config` URI is trivially easy using SQLAlchemy.
-- **UI Frameworks**: Skipping UI systems like Tailwind required maintaining a custom `index.css`. For a large application, adopting a design system would be important.
-- **Notifications**: Incorporating features like Due Date Reminders would require adopting a cron/task queue like `Celery`.
-
-## AI Usage & Attribution
-
-This solution was constructed systematically via an Agentic Pair-Programming methodology with an AI (Antigravity). Most boilerplate logic, design constraints, CSS styling, and project architecture layouts were generated autonomously under strict user-directed rules.
 
 ## Installation & Running
 
