@@ -12,7 +12,7 @@ TaskForge is a simple, production-ready personal Task Management web application
 
 ## System Architecture
 
-TaskForge is built using a clean **three-tier monorepo architecture** with clear separation between frontend, backend, and database layers.
+TaskForge is built as a clean **monorepo** with a clear three-tier architecture. This design provides strong separation of concerns, simplicity, and high change resilience.
 
 ```mermaid
 graph TD
