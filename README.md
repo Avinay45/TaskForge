@@ -10,9 +10,9 @@ TaskForge is a simple, production-ready personal Task Management web application
 - **Responsive UI**: Modern, clean design built with vanilla CSS.
 - **RESTful API**: Robust Flask backend with strict data validation using SQLAlchemy.
 
-## Technical Architecture
+## System Architecture
 
-TaskForge uses a **clean monorepo architecture** with strict separation between frontend and backend.
+TaskForge is built using a clean **three-tier monorepo architecture** with clear separation between frontend, backend, and database layers.
 
 ```mermaid
 graph TD
