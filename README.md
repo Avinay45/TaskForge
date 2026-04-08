@@ -12,34 +12,43 @@ TaskForge is a simple, production-ready personal Task Management web application
 
 ## System Architecture
 
-TaskForge is built as a clean **monorepo** with a clear three-tier architecture. This design provides strong separation of concerns, simplicity, and high change resilience.
+TaskForge follows a clean **three-tier monorepo architecture**. This design ensures clear boundaries between layers, simplicity, and high change resilience.
 
-```mermaid
-graph TD
-    subgraph "Frontend (React)"
-        A[User Browser] --> B[React App (Vite)]
-        B --> C[Components: Login, Register, Dashboard, TaskList]
-        B --> D[AuthContext + Axios]
-    end
-
-    subgraph "Backend (Flask)"
-        E[Flask API Server] 
-        E --> F[Auth Blueprint]
-        E --> G[Tasks Blueprint]
-        E --> H[SQLAlchemy Models]
-    end
-
-    subgraph "Database"
-        I[(SQLite)]
-    end
-
-    D -->|HTTP + JWT| E
-    H --> I
-
-    style A fill:#e3f2fd
-    style B fill:#bbdefb
-    style E fill:#e8f5e9
-    style I fill:#f3e5f5
+```text
++-------------------------------------------------+
+| Frontend (React)                                |
+|                                                 |
+|  [User Browser]                                 |
+|        |                                        |
+|        v                                        |
+|  [React App (Vite)]                             |
+|        |                                        |
+|        +--> [Components: Login, Register...]    |
+|        |                                        |
+|        +--> [AuthContext + Axios]               |
++-------------------------------------------------+
+                         |
+                   HTTP + JWT
+                         |
+                         v
++-------------------------------------------------+
+| Backend (Flask)                                 |
+|                                                 |
+|  [Flask API Server]                             |
+|        |                                        |
+|        +--> [Auth Blueprint]                    |
+|        |                                        |
+|        +--> [Tasks Blueprint]                   |
+|        |                                        |
+|        +--> [SQLAlchemy Models]                 |
++-------------------------------------------------+
+                         |
+                         v
++-------------------------------------------------+
+| Database                                        |
+|                                                 |
+|  [(SQLite)]                                     |
++-------------------------------------------------+
 ```
 
 ### Backend Stack
